@@ -34,17 +34,21 @@ In the second example nobody got a positive score.
 */
 import java.io.*;
 public class _03_Next_Round {
+    public static void check(String[] one, String[] two) {
+        int k = Integer.parseInt(one[1])-1;
+        int count = 0;
+        for( int i = 0 ; i < Integer.parseInt(one[0]) ; i++ ) {
+            if( Integer.parseInt(two[i]) > 0 && Integer.parseInt(two[i]) >= Integer.parseInt(two[k])) {
+                count++;
+            }
+        }
+        System.out.println(count);
+    }
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         String[] one = br.readLine().split(" ");
         String[] two = br.readLine().split(" ");
-        int count = 0;
-        for( int i = 0 ; i < Integer.parseInt(one[0]) ; i++ ) {
-            if( Integer.parseInt(two[i]) > Integer.parseInt(one[1])) {
-                count++;
-            }
-        }
-        System.out.println(count);
+        check(one, two);
     }
 }
