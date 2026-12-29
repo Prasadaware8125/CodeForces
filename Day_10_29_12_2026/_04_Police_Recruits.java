@@ -75,5 +75,6 @@ public class _04_Police_Recruits {
         }
 
         System.out.println(crime);
+        sc.close();
     }
 }
